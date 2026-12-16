@@ -33,14 +33,13 @@ header{display:flex;align-items:center;gap:8px 26px;min-height:76px;font-weight:
 #name>span{display:flex;align-items:flex-end;gap:.025em}#name i{display:none}
 .p{display:inline-block;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform;position:relative;z-index:2}
 .home .p{transition:transform .9s var(--go)}.broken .p{touch-action:none}.p:active{cursor:grabbing}
-#name .p:hover{translate:0 -.03em}.broken #name .p:hover{translate:none}
 #momo{height:.92em;margin-left:.06em;-webkit-user-drag:none}
 #low{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:end;margin:clamp(18px,3.4vh,40px) 0 auto;position:relative}
 #low p{font-size:clamp(1.25rem,2.3vw,2rem);line-height:1.25;font-weight:600;max-width:25em;text-wrap:balance;position:relative}.broken #low p{z-index:3;width:fit-content;background:var(--bg);color:var(--ink);padding:10px 20px;border-radius:14px}
 #hero .btn{position:relative;z-index:4}#hero .line{background:none;color:var(--on)}.broken #hero #go{--b:var(--bg);--c:var(--ink)}.broken #hero .line{visibility:hidden}
 #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}#chips .p{display:inline-flex;align-items:center;gap:8px;padding:9px 18px 9px 14px;border-radius:30px;background:var(--high);color:var(--ink);font-weight:650;font-size:16px}
 /* work */
-.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;background:var(--g);color:var(--t);position:relative;overflow:hidden}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;background:var(--g);color:var(--t);position:relative;overflow:clip}
 .work p{font-size:clamp(1.05rem,1.4vw,1.25rem);margin:18px 0 12px;max-width:32em}.work small{display:block;font-size:15px;font-weight:650;margin-bottom:26px}.work .btn{--b:var(--t);--c:var(--g)}.work .line{color:var(--t);background:none}
 .shell img{border-radius:22px;width:100%;aspect-ratio:16/9;object-fit:cover;box-shadow:0 30px 70px #0006;transition:rotate .6s var(--go)}.broken .shell img{rotate:-4deg}
 .vault>div:last-child{display:flex;justify-content:center;gap:4%}.vault img{width:min(46%,330px);transition:rotate .6s var(--go),translate .6s var(--go)}.vault img+img{translate:0 34px}.broken .vault img{rotate:-9deg}.broken .vault img+img{rotate:13deg;translate:0 70px}
@@ -79,6 +78,25 @@ footer{background:var(--pc);color:var(--onpc)}footer .btn{--b:var(--onpc);--c:va
 @media(max-width:1240px){#distros{grid-template-columns:repeat(3,minmax(0,1fr))}#distros #arch{order:-1;grid-column:1/-1}#distros button{min-height:104px}#hopper{height:72px}#distros{margin-top:92px}}
 @media(max-width:480px){#distros{grid-template-columns:repeat(2,minmax(0,1fr))}#distros button{flex-direction:row;justify-content:flex-start;min-height:60px;padding:8px 14px}#distros button:nth-child(9){grid-column:1/-1;justify-content:center}#distros .ic{width:28px;height:28px}#distros #arch{justify-content:center;min-height:76px}header{gap:14px}}
 @media(max-width:370px){#links li>*{padding:10px 8px;column-gap:8px}#links .ic{width:22px;height:22px}#links h3{font-size:.88rem;letter-spacing:-.03em}#links span{font-size:13px}#distros button{gap:7px;padding:8px;font-size:14px}header a .ic{display:none}#name{font-size:min(22.5vw,14.2svh)}header{gap:12px;font-size:15px}.tb{padding:0 12px;font-size:15px}}
+/* section lines */
+#map{position:fixed;z-index:9;right:8px;top:50%;translate:60px -50%;visibility:hidden;transition:translate .45s var(--go),visibility .45s}#map.on{translate:0 -50%;visibility:visible}
+#map a{position:relative;display:flex;align-items:center;justify-content:flex-end;width:40px;height:24px;color:var(--c);text-decoration:none}
+#map a::before{content:"";width:12px;height:3px;border-radius:3px;background:currentColor;opacity:.5;transition:width .3s var(--go),opacity .2s}
+#map a:hover+a::before,#map a:has(+a:hover)::before{width:18px}#map a:hover::before,#map a:focus-visible::before{width:26px;opacity:1}#map a.now::before{width:32px;opacity:1}
+#map span{position:absolute;right:44px;top:50%;translate:6px -50%;padding:5px 12px;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:650;font-size:14px;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,translate .2s var(--go)}#map a:hover span,#map a:focus-visible span{opacity:1;translate:0 -50%}#map a:focus-visible{outline:2px solid;outline-offset:-1px;border-radius:6px}
+#up{position:fixed;z-index:9;right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:48px;height:48px;display:none;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);box-shadow:0 6px 22px #0006;translate:0 90px;visibility:hidden;transition:translate .4s var(--go),visibility .4s}#up.on{translate:0;visibility:visible}
+@media(max-width:999px){#map{display:none}#up{display:grid}}
+/* motion */
+#more,#me{overflow:clip}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:no-preference){
+.intro #name .p{animation:drop .75s calc(var(--i)*45ms) cubic-bezier(.3,1.25,.5,1) backwards}@keyframes drop{from{translate:0 -110vh;rotate:var(--r)}}
+@supports(animation-timeline:view()){
+.band h2,#me h2,.shell #pic,.vault img,#more li,#me li,#flags div,#des>span,#dots>span,#links li{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 110%}
+.shell #pic{--from:translateY(90px) scale(.82);animation-range:entry 0% cover 45%}.vault img{--from:translateY(190px) rotate(-7deg);animation-range:entry 0% cover 45%}.vault img+img{--from:translateY(330px) rotate(9deg)}
+#more li{--from:translateX(-9vw)}#more li:nth-child(even){--from:translateX(9vw)}#me>div:first-child li{--from:translateX(-12vw)}#me>div+div li{--from:translateX(12vw)}#flags div{--from:translateY(120px) rotate(-5deg)}#flags div+div{--from:translateY(170px) rotate(4deg)}#flags div+div+div{--from:translateY(220px) rotate(-3deg)}
+@keyframes rise{from{transform:var(--from,translateY(60px))}}
+}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script>
@@ -105,7 +123,7 @@ let theme;const paint=k=>{const t=THEMES[theme=k],r=document.documentElement;for
   <img id="pic" src="assets/nr-night.webp" alt="">
 </section>
 
-<section class="band work vault" style="--g:rgb(23,25,26);--t:#fff">
+<section class="band work vault" id="vault" style="--g:rgb(23,25,26);--t:#fff">
   <div><h2>NullVault</h2><p>An Android password manager that keeps everything on your phone. Encrypted vault, fingerprint lock, and backups only your passphrase can open. No account, no cloud.</p><small>Kotlin, Jetpack Compose. A personal project, not independently audited.</small><div class="row"><a class="btn" href="https://github.com/prabhu-mishra/NullVault/releases/latest"><svg class="ic" aria-hidden="true"><use href="#i-android"/></svg>Download for Android</a><a class="btn line" href="https://github.com/prabhu-mishra/NullVault"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a></div></div>
   <div><img src="assets/vault.webp" alt="NullVault's overview screen" loading="lazy"><img src="assets/vault2.webp" alt="NullVault's list of accounts" loading="lazy"></div>
 </section>
@@ -128,7 +146,10 @@ let theme;const paint=k=>{const t=THEMES[theme=k],r=document.documentElement;for
 
 <section class="band" id="social"><h2>Find me</h2><p>Say hi, or tell me what you broke.</p><ul id="links"></ul></section>
 
-<footer class="band"><h2>Build something with me. Or break it.</h2><div class="row"><a class="btn" href="https://github.com/prabhu-mishra"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a class="btn line" href="https://github.com/Monkey-D-Drag0n"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>My earlier work</a></div><p>Made by Prabhu Mishra. The girl in the hoodie is Momo, and she lives in NullRoot.</p></footer>
+<footer class="band" id="end"><h2>Build something with me. Or break it.</h2><div class="row"><a class="btn" href="https://github.com/prabhu-mishra"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a class="btn line" href="https://github.com/Monkey-D-Drag0n"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>My earlier work</a></div><p>Made by Prabhu Mishra. The girl in the hoodie is Momo, and she lives in NullRoot.</p></footer>
+
+<nav id="map" aria-label="Sections"><a href="#hero"><span>Top</span></a><a href="#work"><span>NullRoot</span></a><a href="#vault"><span>NullVault</span></a><a href="#more"><span>More work</span></a><a href="#me"><span>Build and break</span></a><a href="#hop"><span>Distros</span></a><a href="#ctf"><span>CTF</span></a><a href="#social"><span>Find me</span></a><a href="#end"><span>The end</span></a></nav>
+<a id="up" href="#hero" aria-label="Back to top"><svg class="ic" aria-hidden="true" style="rotate:180deg"><use href="#i-arrow"/></svg></a>
 
 <script src="assets/matter.min.js"></script>
 <script>
@@ -156,14 +177,27 @@ const SOCIAL=[
 const local=["localhost","127.0.0.1"].includes(location.hostname);
 $("#links").innerHTML=SOCIAL.filter(s=>s[3]||local).map(([n,i,h,u])=>{const t=`<svg class="ic" aria-hidden="true"><use href="#i-${i}"/></svg><h3>${n}</h3><span>${u?h:"Link soon"}</span>`;return`<li>${u?`<a href="${u}">${t}</a>`:`<div class="soon">${t}</div>`}</li>`}).join("");
 
+document.querySelectorAll("#name .p").forEach((p,i)=>{p.style.setProperty("--i",i);p.style.setProperty("--r",(i*47%60-30)+"deg")});
+root.classList.add("intro");setTimeout(()=>root.classList.remove("intro"),1400);
+
 // Break: every letter, chip and Momo becomes a solid thing you can throw. Build: they fly home.
 const ps=[...document.querySelectorAll(".p")],momo=$("#momo"),go=$("#go"),say=$("#say"),calm=say.textContent;
 for(const f of["pout","happy"])new Image().src=`assets/${f}.webp`;
 const{Engine,Bodies,Body,Composite,Constraint}=Matter;let eng,items=[],raf=0,hold=null,face;
 const mood=(f,ms)=>{momo.src=`assets/${f}.webp`;clearTimeout(face);if(ms)face=setTimeout(()=>momo.src="assets/idle.webp",ms)};
 const at=e=>{const h=hero.getBoundingClientRect();return{x:e.clientX-h.x,y:e.clientY-h.y}};
+// Before the break, letters lean away from the mouse.
+let lean=[],mouse=null,leanRaf=0;
+const relax=()=>{cancelAnimationFrame(leanRaf);leanRaf=0;mouse=null;for(const l of lean){l.x=l.y=0;l.el.style.translate=l.el.style.rotate=""}};
+const leanStep=()=>{let busy=false;for(const l of lean){let x=0,y=0;if(mouse){const dx=l.cx-mouse.x,dy=l.cy-mouse.y,d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/l.r)**2*l.r*.3;x=dx/d*f;y=dy/d*f}l.x+=(x-l.x)*.16;l.y+=(y-l.y)*.16;if(Math.abs(x-l.x)+Math.abs(y-l.y)>.1)busy=true;l.el.style.translate=`${l.x.toFixed(1)}px ${l.y.toFixed(1)}px`;l.el.style.rotate=(l.x*.22).toFixed(2)+"deg"}leanRaf=busy?requestAnimationFrame(leanStep):0};
+const measure=()=>{const h=hero.getBoundingClientRect();lean=[...document.querySelectorAll("#name .p")].map(el=>{const b=el.getBoundingClientRect();return{el,cx:b.x-h.x+b.width/2,cy:b.y-h.y+b.height/2,r:Math.max(150,b.height*1.25),x:0,y:0}})};
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  hero.addEventListener("pointermove",e=>{if(eng||e.pointerType!=="mouse"||root.classList.contains("intro")||performance.now()<restAt)return;if(!lean.length)measure();mouse=at(e);leanRaf||=requestAnimationFrame(leanStep)});
+  hero.addEventListener("pointerleave",()=>{mouse=null;if(lean.length&&!eng)leanRaf||=requestAnimationFrame(leanStep)});
+}
+let restAt=0;
 const walls=()=>{const w=hero.clientWidth,h=hero.clientHeight,o={isStatic:true,friction:.6};return[Bodies.rectangle(w/2,h+50,w+400,100,o),Bodies.rectangle(-50,h/2,100,h*3,o),Bodies.rectangle(w+50,h/2,100,h*3,o),Bodies.rectangle(w/2,-h-50,w+400,100,o)]};
-const smash=(hit,power=1)=>{if(eng)return;root.classList.remove("home");root.classList.add("broken");go.textContent="Build it back";say.textContent="See? Now throw the pieces around.";mood("pout");
+const smash=(hit,power=1)=>{if(eng)return;relax();root.classList.remove("home","intro");root.classList.add("broken");go.textContent="Build it back";say.textContent="See? Now throw the pieces around.";mood("pout");
   const h=hero.getBoundingClientRect();ps.forEach(p=>p.style.transform="");eng=Engine.create({gravity:{y:1.25}});
   items=ps.map(el=>{const r=el.getBoundingClientRect(),x=r.x-h.x+r.width/2,y=r.y-h.y+r.height/2,chip=el.parentNode.id==="chips",letter=!chip&&el!==momo;
     // a letter's box is taller than its ink: use the ink
@@ -173,7 +207,7 @@ const smash=(hit,power=1)=>{if(eng)return;root.classList.remove("home");root.cla
     return{el,b,x,y}});
   Composite.add(eng.world,[...items.map(i=>i.b),...walls()]);let last=performance.now();
   const step=t=>{Engine.update(eng,Math.min(20,Math.max(8,t-last)));last=t;for(const{el,b,x,y}of items)el.style.transform=`translate(${(b.position.x-x).toFixed(1)}px,${(b.position.y-y).toFixed(1)}px) rotate(${b.angle.toFixed(3)}rad)`;raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
-const build=()=>{if(!eng)return;cancelAnimationFrame(raf);Engine.clear(eng);eng=hold=null;root.classList.add("home");root.classList.remove("broken");void hero.offsetWidth;ps.forEach((p,i)=>{p.style.transitionDelay=i*18+"ms";p.style.transform=""});setTimeout(()=>ps.forEach(p=>p.style.transitionDelay=""),1300);go.textContent="Break this page";say.textContent=calm;mood("happy",2600)};
+const build=()=>{if(!eng)return;lean=[];restAt=performance.now()+1400;cancelAnimationFrame(raf);Engine.clear(eng);eng=hold=null;root.classList.add("home");root.classList.remove("broken");void hero.offsetWidth;ps.forEach((p,i)=>{p.style.transitionDelay=i*18+"ms";p.style.transform=""});setTimeout(()=>ps.forEach(p=>p.style.transitionDelay=""),1300);go.textContent="Break this page";say.textContent=calm;mood("happy",2600)};
 go.onclick=()=>{if(eng)return build();const h=hero.getBoundingClientRect(),n=$("#name").getBoundingClientRect();smash({x:n.x-h.x+n.width*.45,y:n.y-h.y+n.height*.8},1.15)};
 hero.addEventListener("pointerdown",e=>{const el=e.target.closest(".p");if(!el||e.button)return;if(!eng){if(e.pointerType==="touch")return;smash(at(e),.7)}e.preventDefault();const i=items.find(i=>i.el===el),p=at(e),c=Math.cos(-i.b.angle),s=Math.sin(-i.b.angle),dx=p.x-i.b.position.x,dy=p.y-i.b.position.y;
   hold={id:e.pointerId,c:Constraint.create({pointA:p,bodyB:i.b,pointB:{x:dx,y:dy},stiffness:.12,damping:.12,length:0})};Composite.add(eng.world,hold.c)});
@@ -181,18 +215,31 @@ addEventListener("pointermove",e=>{if(hold&&e.pointerId===hold.id)hold.c.pointA=
 const drop=e=>{if(hold&&e.pointerId===hold.id){if(eng)Composite.remove(eng.world,hold.c);hold=null}};addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
 hero.addEventListener("click",e=>{const el=e.target.closest(".p");if(el&&!eng)smash(at(e),.7)});
 
+// Phones that share their tilt without asking (iPhones stay as they are): gravity follows the phone once the page is broken.
+if(matchMedia("(pointer:coarse)").matches)addEventListener("deviceorientation",e=>{if(!eng||e.beta===null||(screen.orientation?.angle??0))return;
+  const b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180;eng.gravity.x=1.4*Math.sin(g)*Math.cos(b);eng.gravity.y=1.4*Math.sin(b);const t="See? Now tilt your phone.";if(say.textContent!==t)say.textContent=t});
+
 // Themes: the same eight as NullRoot, in NullRoot's own colours.
 const box=$(".themes"),still=matchMedia("(prefers-reduced-motion:reduce)");
 box.innerHTML=Object.entries(THEMES).map(([k,t])=>`<button type="button" data-k="${k}"><img src="assets/nr-${k}.webp" alt="" loading="lazy">${t.name}</button>`).join("");
 const show=()=>{const t=THEMES[theme],w=["night","day"].includes(theme);$("#tb").textContent=t.name;$("#pic").src=`assets/nr-${theme}.webp`;$("#pic").alt=w?`The NullRoot ${t.name} wallpaper`:`NullRoot in its ${t.name} theme`;for(const b of box.children)b.setAttribute("aria-pressed",b.dataset.k===theme)};show();
-box.onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=()=>{paint(b.dataset.k);show()};try{localStorage.setItem("theme",b.dataset.k)}catch{}if(document.startViewTransition&&!still.matches&&!eng)document.startViewTransition(f);else f()};
+box.onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=()=>{paint(b.dataset.k);show()};try{localStorage.setItem("theme",b.dataset.k)}catch{}if(!document.startViewTransition||still.matches||eng||b.dataset.k===theme)return f();
+  const q=b.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(f).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:700,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{})};
 
 // Momo hops to any distro, then goes home to Arch.
 const hopper=$("#hopper"),arch=$("#arch");let homeT;
 const stand=(b,jump)=>{if(jump){hopper.classList.remove("up");void hopper.offsetWidth;hopper.classList.add("up")}hopper.style.translate=`${b.offsetLeft+b.offsetWidth/2-hopper.offsetWidth/2}px ${b.offsetTop-hopper.offsetHeight+5}px`};
 $("#distros").onclick=e=>{const b=e.target.closest("button");if(!b)return;clearTimeout(homeT);hopper.src=`assets/${b===arch?"happy":"pout"}.webp`;stand(b,true);if(b!==arch)homeT=setTimeout(()=>{hopper.src="assets/happy.webp";stand(arch,true)},1500)};
 new ResizeObserver(()=>stand(arch)).observe($("#distros"));hopper.onload=()=>{if(!homeT)stand(arch)};
-let w0=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w0){w0=innerWidth;build()}});
+
+// Section lines: the long one is where you are. Each line takes the text colour of whatever is behind it.
+const map=$("#map"),marks=[...map.children],secs=marks.map(a=>$(a.getAttribute("href"))),tint=["--on","--onpc","","--ink","--onter","--ink","--ink","--onter","--onpc"].map(v=>v?`var(${v})`:"#fff");
+const follow=()=>{const y=scrollY,tops=secs.map(s=>s.offsetTop),which=p=>Math.max(0,tops.findLastIndex(t=>t<=p)),last=y+innerHeight>=document.documentElement.scrollHeight-4,n=last?secs.length-1:which(y+innerHeight/2),mid=innerHeight/2-marks.length*12;
+  map.classList.toggle("on",y>innerHeight*.7);$("#up").classList.toggle("on",y>innerHeight);
+  marks.forEach((m,i)=>{m.style.setProperty("--c",tint[which(y+mid+i*24+12)]);m.classList.toggle("now",i===n);i===n?m.setAttribute("aria-current","true"):m.removeAttribute("aria-current")})};
+addEventListener("scroll",follow,{passive:true});new ResizeObserver(follow).observe(document.body);addEventListener("resize",follow);
+let w0=innerWidth;addEventListener("resize",()=>{relax();lean=[];if(innerWidth!==w0){w0=innerWidth;build()}});
 }
 </script>
 </body>
